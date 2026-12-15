@@ -12,7 +12,7 @@ interface ExistingUserPacket extends RowDataPacket {
   id: number;
 }
 
-const USERNAME_REGEX = /^[a-zA-Z0-9._-]{3,100}$/;
+const USERNAME_REGEX = /^[a-zA-Z0-9._@+\- ]{3,100}$/;
 
 export async function POST(request: Request) {
   try {
@@ -37,7 +37,7 @@ export async function POST(request: Request) {
       return NextResponse.json(
         {
           error:
-            "Username must be 3–100 characters and use only letters, numbers, '.', '_', or '-'.",
+            "Username must be 3–100 characters (letters, numbers, spaces, or . _ - @ +).",
         },
         { status: 400 }
       );

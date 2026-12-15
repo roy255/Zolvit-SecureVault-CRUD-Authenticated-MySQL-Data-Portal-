@@ -58,8 +58,8 @@ export default function LoginView({
     }
 
     if (isRegister) {
-      if (trimmedUsername.length < 3) {
-        setError("Username must be at least 3 characters.");
+      if (trimmedUsername.length < 3 || trimmedUsername.length > 100) {
+        setError("Username must be between 3 and 100 characters.");
         return;
       }
       if (password.length < 6) {
@@ -213,9 +213,10 @@ export default function LoginView({
                   name="username"
                   type="text"
                   autoComplete="username"
+                  maxLength={100}
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  placeholder="Enter username"
+                  placeholder={isRegister ? "Enter username or email" : "Enter username"}
                   disabled={isSubmitting}
                   className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-3.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 disabled:bg-slate-50"
                 />
